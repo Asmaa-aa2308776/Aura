@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aura — Focus. Grow. Thrive.</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     AURORA CANVAS (global animated background)
+═══════════════════════════════════════════ -->
+<canvas id="aurora-canvas"></canvas>
+<div class="aurora-overlay"></div>
+
+<!-- ═══════════════════════════════════════════
+     AUTH SCREEN
+═══════════════════════════════════════════ -->
+<div id="screen-auth" class="screen active">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-orb">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="url(#brandGrad)" stroke-width="1.5"/>
+          <path d="M20 8 C14 14 12 20 16 26 C18 29 22 30 24 27 C27 23 25 16 20 8Z" fill="url(#leafGrad)" opacity="0.9"/>
+          <path d="M20 8 C26 14 28 20 24 26 C22 29 18 30 16 27 C13 23 15 16 20 8Z" fill="url(#leafGrad2)" opacity="0.6"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#4dd9c0"/>
+              <stop offset="100%" stop-color="#2563a8"/>
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="16" y1="8" x2="24" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6ee7d0"/>
+              <stop offset="100%" stop-color="#1a7a6e"/>
+            </linearGradient>
+            <linearGradient id="leafGrad2" x1="24" y1="8" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4fa8ff"/>
+              <stop offset="100%" stop-color="#2046a0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="brand-name">aura</h1>
+      <p class="brand-tagline">Focus. Grow. Thrive.</p>
+    </div>
+
+    <div class="auth-card">
+      <!-- Tab Toggle -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="signup">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="form-login">
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+        <a href="#" class="forgot-link">Forgot password?</a>
+        <button type="button" class="btn-primary" onclick="enterApp()">Sign In</button>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="social-btns">
+          <button type="button" class="btn-social">
+            <svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button type="button" class="btn-social">
+            <svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Apple
+          </button>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form class="auth-form hidden" id="form-signup">
+        <div class="field-row">
+          <div class="field-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Alex" />
+          </div>
+          <div class="field-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Morgan" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password" />
+        </div>
+        <div class="field-group">
+          <label>Confirm Password</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+        <button type="button" class="btn-primary" onclick="enterApp()">Create My Aura</button>
+      </form>
+    </div>
+
+    <p class="auth-footer">By continuing you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP SHELL
+═══════════════════════════════════════════ -->
+<div id="screen-app" class="screen hidden">
+
+  <!-- SIDEBAR NAV -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-orb small">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="url(#bG2)" stroke-width="1.5"/><path d="M20 8 C14 14 12 20 16 26 C18 29 22 30 24 27 C27 23 25 16 20 8Z" fill="url(#lG2)" opacity="0.9"/><path d="M20 8 C26 14 28 20 24 26 C22 29 18 30 16 27 C13 23 15 16 20 8Z" fill="url(#lG3)" opacity="0.6"/><defs><linearGradient id="bG2" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#4dd9c0"/><stop offset="100%" stop-color="#2563a8"/></linearGradient><linearGradient id="lG2" x1="16" y1="8" x2="24" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6ee7d0"/><stop offset="100%" stop-color="#1a7a6e"/></linearGradient><linearGradient id="lG3" x1="24" y1="8" x2="16" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4fa8ff"/><stop offset="100%" stop-color="#2046a0"/></linearGradient></defs></svg>
+      </div>
+      <span>aura</span>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">Focus</p>
+      <a href="#" class="nav-item active" data-page="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
+        <span>Focus Timer</span>
+      </a>
+      <a href="#" class="nav-item" data-page="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tasks &amp; Goals</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Analytics</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">Personalize</p>
+      <a href="#" class="nav-item" data-page="preferences">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg>
+        <span>Preferences</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">Ecosystem</p>
+      <a href="#" class="nav-item hardware-nav" data-page="hardware">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/><circle cx="18" cy="6" r="3" fill="url(#hwDot)"/><defs><radialGradient id="hwDot"><stop offset="0%" stop-color="#4dd9c0"/><stop offset="100%" stop-color="#2563a8"/></radialGradient></defs></svg>
+        <span>Hardware</span>
+        <span class="badge-soon">Soon</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar-row">
+        <div class="user-avatar">A</div>
+        <div>
+          <p class="user-name">Alex Morgan</p>
+          <p class="user-plan">Free Plan</p>
+        </div>
+        <button class="btn-icon logout-btn" onclick="logout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- ── HOME / FOCUS TIMER ── -->
+    <section id="page-home" class="page active">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Focus Timer</h2>
+          <p class="page-sub">Your garden grows as you focus 🌿</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-ghost" onclick="showAddModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Task
+          </button>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <!-- Timer Card -->
+        <div class="card timer-card">
+          <div class="timer-mode-tabs">
+            <button class="mode-tab active" data-mode="25">Pomodoro</button>
+            <button class="mode-tab" data-mode="50">Deep Work</button>
+            <button class="mode-tab" data-mode="5">Short Break</button>
+            <button class="mode-tab" data-mode="15">Long Break</button>
+          </div>
+
+          <div class="timer-visual">
+            <svg class="timer-ring" viewBox="0 0 220 220">
+              <circle class="ring-bg" cx="110" cy="110" r="95"/>
+              <circle class="ring-progress" id="ring-progress" cx="110" cy="110" r="95"/>
+              <foreignObject x="35" y="35" width="150" height="150">
+                <div class="timer-inner">
+                  <div class="timer-display" id="timer-display">25:00</div>
+                  <div class="timer-label" id="timer-label">Focus Time</div>
+                </div>
+              </foreignObject>
+            </svg>
+
+            <!-- Plant in center -->
+            <div class="plant-container" id="plant-container">
+              <div class="plant-stage" id="plant-stage">
+                <div class="plant-soil"></div>
+                <div class="plant-stem" id="plant-stem"></div>
+                <div class="plant-leaves" id="plant-leaves"></div>
+                <div class="plant-bloom" id="plant-bloom"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn-icon-lg" id="btn-reset" onclick="resetTimer()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.74"/></svg>
+            </button>
+            <button class="btn-timer-main" id="btn-start" onclick="toggleTimer()">
+              <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button class="btn-icon-lg" id="btn-skip" onclick="skipTimer()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            </button>
+          </div>
+
+          <div class="timer-task-select">
+            <label>Focusing on:</label>
+            <select class="task-select-input" id="focus-task">
+              <option>— Select a task —</option>
+              <option>Design the Aura mockup</option>
+              <option>Write weekly report</option>
+              <option>Study TypeScript</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Today's tasks -->
+        <div class="card today-tasks-card">
+          <div class="card-header">
+            <h3>Today's Tasks</h3>
+            <span class="pill">3 / 7</span>
+          </div>
+          <div class="task-list" id="today-task-list">
+            <div class="task-item done">
+              <div class="task-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="task-info"><span>Morning meditation</span><span class="task-tag wellness">Wellness</span></div>
+              <span class="task-time">done</span>
+            </div>
+            <div class="task-item done">
+              <div class="task-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="task-info"><span>Email follow-ups</span><span class="task-tag work">Work</span></div>
+              <span class="task-time">done</span>
+            </div>
+            <div class="task-item done">
+              <div class="task-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="task-info"><span>Review project brief</span><span class="task-tag work">Work</span></div>
+              <span class="task-time">done</span>
+            </div>
+            <div class="task-item active">
+              <div class="task-check" onclick="this.parentElement.classList.toggle('done')"></div>
+              <div class="task-info"><span>Design the Aura mockup</span><span class="task-tag design">Design</span></div>
+              <span class="task-time">2h</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check" onclick="this.parentElement.classList.toggle('done')"></div>
+              <div class="task-info"><span>Write weekly report</span><span class="task-tag work">Work</span></div>
+              <span class="task-time">1h</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check" onclick="this.parentElement.classList.toggle('done')"></div>
+              <div class="task-info"><span>Study TypeScript basics</span><span class="task-tag learning">Learning</span></div>
+              <span class="task-time">45m</span>
+            </div>
+            <div class="task-item">
+              <div class="task-check" onclick="this.parentElement.classList.toggle('done')"></div>
+              <div class="task-info"><span>Evening walk</span><span class="task-tag wellness">Wellness</span></div>
+              <span class="task-time">30m</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Garden / Streak -->
+        <div class="card garden-card">
+          <div class="card-header">
+            <h3>My Garden</h3>
+            <span class="streak-badge">🔥 12 days</span>
+          </div>
+          <div class="garden-grid" id="garden-grid">
+            <!-- Generated by JS -->
+          </div>
+          <p class="garden-note">Each plant = one completed focus session</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card stats-mini-card">
+          <div class="stat-mini">
+            <p class="stat-mini-val" id="stat-today-time">1h 40m</p>
+            <p class="stat-mini-label">Focus today</p>
+          </div>
+          <div class="stat-mini-divider"></div>
+          <div class="stat-mini">
+            <p class="stat-mini-val">12</p>
+            <p class="stat-mini-label">Day streak</p>
+          </div>
+          <div class="stat-mini-divider"></div>
+          <div class="stat-mini">
+            <p class="stat-mini-val">87%</p>
+            <p class="stat-mini-label">Weekly goal</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TASKS & GOALS ── -->
+    <section id="page-tasks" class="page hidden">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Tasks &amp; Goals</h2>
+          <p class="page-sub">Manage tasks, habits, and long-term goals</p>
+        </div>
+        <button class="btn-primary small" onclick="showAddModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add New
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="segment-control">
+        <button class="seg-btn active" data-seg="tasks">Tasks</button>
+        <button class="seg-btn" data-seg="habits">Habits</button>
+        <button class="seg-btn" data-seg="goals">Goals</button>
+      </div>
+
+      <!-- Tasks Panel -->
+      <div class="seg-panel active" id="panel-tasks">
+        <div class="task-columns">
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="col-dot todo"></span>To Do
+              <span class="col-count">4</span>
+            </div>
+            <div class="kanban-items">
+              <div class="kanban-card" draggable="true">
+                <div class="kc-priority high"></div>
+                <p class="kc-title">Design system documentation</p>
+                <div class="kc-meta"><span class="task-tag design">Design</span><span class="kc-due">Mar 30</span></div>
+                <div class="kc-progress-bar"><div style="width:20%"></div></div>
+              </div>
+              <div class="kanban-card" draggable="true">
+                <div class="kc-priority med"></div>
+                <p class="kc-title">Client presentation slides</p>
+                <div class="kc-meta"><span class="task-tag work">Work</span><span class="kc-due">Apr 2</span></div>
+                <div class="kc-progress-bar"><div style="width:0%"></div></div>
+              </div>
+              <div class="kanban-card" draggable="true">
+                <div class="kc-priority low"></div>
+                <p class="kc-title">Read "Deep Work" chapter 3</p>
+                <div class="kc-meta"><span class="task-tag learning">Learning</span><span class="kc-due">Apr 5</span></div>
+                <div class="kc-progress-bar"><div style="width:0%"></div></div>
+              </div>
+              <div class="kanban-card" draggable="true">
+                <div class="kc-priority high"></div>
+                <p class="kc-title">Quarterly performance review</p>
+                <div class="kc-meta"><span class="task-tag work">Work</span><span class="kc-due">Apr 1</span></div>
+                <div class="kc-progress-bar"><div style="width:10%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="col-dot inprogress"></span>In Progress
+              <span class="col-count">2</span>
+            </div>
+            <div class="kanban-items">
+              <div class="kanban-card" draggable="true">
+                <div class="kc-priority high"></div>
+                <p class="kc-title">Design the Aura mockup</p>
+                <div class="kc-meta"><span class="task-tag design">Design</span><span class="kc-due">Today</span></div>
+                <div class="kc-progress-bar"><div style="width:55%"></div></div>
+              </div>
+              <div class="kanban-card" draggable="true">
+                <div class="kc-priority med"></div>
+                <p class="kc-title">Study TypeScript basics</p>
+                <div class="kc-meta"><span class="task-tag learning">Learning</span><span class="kc-due">Mar 31</span></div>
+                <div class="kc-progress-bar"><div style="width:40%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="col-dot done-col"></span>Done
+              <span class="col-count">3</span>
+            </div>
+            <div class="kanban-items">
+              <div class="kanban-card done-card" draggable="true">
+                <div class="kc-priority low"></div>
+                <p class="kc-title">Morning meditation</p>
+                <div class="kc-meta"><span class="task-tag wellness">Wellness</span><span class="kc-due">Today</span></div>
+                <div class="kc-progress-bar"><div style="width:100%"></div></div>
+              </div>
+              <div class="kanban-card done-card" draggable="true">
+                <div class="kc-priority med"></div>
+                <p class="kc-title">Email follow-ups</p>
+                <div class="kc-meta"><span class="task-tag work">Work</span><span class="kc-due">Today</span></div>
+                <div class="kc-progress-bar"><div style="width:100%"></div></div>
+              </div>
+              <div class="kanban-card done-card" draggable="true">
+                <div class="kc-priority med"></div>
+                <p class="kc-title">Review project brief</p>
+                <div class="kc-meta"><span class="task-tag work">Work</span><span class="kc-due">Today</span></div>
+                <div class="kc-progress-bar"><div style="width:100%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Habits Panel -->
+      <div class="seg-panel hidden" id="panel-habits">
+        <div class="habits-grid">
+          <div class="habit-card">
+            <div class="habit-icon">🧘</div>
+            <div class="habit-info">
+              <p class="habit-name">Morning Meditation</p>
+              <p class="habit-streak">🔥 12 day streak</p>
+            </div>
+            <div class="habit-week">
+              <div class="hw-day done">M</div><div class="hw-day done">T</div><div class="hw-day done">W</div>
+              <div class="hw-day done">T</div><div class="hw-day done">F</div><div class="hw-day today">S</div><div class="hw-day">S</div>
+            </div>
+            <div class="habit-progress-ring">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="url(#hpr1)" stroke-width="3" stroke-dasharray="85 101" stroke-linecap="round" transform="rotate(-90 20 20)"/><defs><linearGradient id="hpr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4dd9c0"/><stop offset="100%" stop-color="#2563a8"/></linearGradient></defs></svg>
+              <span>85%</span>
+            </div>
+          </div>
+          <div class="habit-card">
+            <div class="habit-icon">📚</div>
+            <div class="habit-info">
+              <p class="habit-name">Read 30 minutes</p>
+              <p class="habit-streak">🔥 5 day streak</p>
+            </div>
+            <div class="habit-week">
+              <div class="hw-day">M</div><div class="hw-day done">T</div><div class="hw-day done">W</div>
+              <div class="hw-day done">T</div><div class="hw-day done">F</div><div class="hw-day today">S</div><div class="hw-day">S</div>
+            </div>
+            <div class="habit-progress-ring">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="url(#hpr2)" stroke-width="3" stroke-dasharray="60 101" stroke-linecap="round" transform="rotate(-90 20 20)"/><defs><linearGradient id="hpr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs></svg>
+              <span>60%</span>
+            </div>
+          </div>
+          <div class="habit-card">
+            <div class="habit-icon">💧</div>
+            <div class="habit-info">
+              <p class="habit-name">Drink 8 glasses of water</p>
+              <p class="habit-streak">🔥 3 day streak</p>
+            </div>
+            <div class="habit-week">
+              <div class="hw-day">M</div><div class="hw-day">T</div><div class="hw-day done">W</div>
+              <div class="hw-day done">T</div><div class="hw-day done">F</div><div class="hw-day today">S</div><div class="hw-day">S</div>
+            </div>
+            <div class="habit-progress-ring">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="20" cy="20" r="16" fill="none" stroke="url(#hpr3)" stroke-width="3" stroke-dasharray="40 101" stroke-linecap="round" transform="rotate(-90 20 20)"/><defs><linearGradient id="hpr3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs></svg>
+              <span>40%</span>
+            </div>
+          </div>
+          <div class="habit-card add-habit-card" onclick="showAddModal('habit')">
+            <div class="add-habit-icon">+</div>
+            <p>Add New Habit</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goals Panel -->
+      <div class="seg-panel hidden" id="panel-goals">
+        <div class="goals-list">
+          <div class="goal-card">
+            <div class="goal-header">
+              <div class="goal-icon-wrap">🎯</div>
+              <div class="goal-title-block">
+                <h4>Launch Personal Portfolio</h4>
+                <p>Career • Due June 30, 2025</p>
+              </div>
+              <span class="goal-status on-track">On Track</span>
+            </div>
+            <div class="goal-progress">
+              <div class="goal-progress-bar"><div style="width:65%"></div></div>
+              <span>65%</span>
+            </div>
+            <div class="goal-milestones">
+              <div class="milestone done">Design mockups</div>
+              <div class="milestone done">Build components</div>
+              <div class="milestone active">Write content</div>
+              <div class="milestone">Deploy &amp; launch</div>
+            </div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-header">
+              <div class="goal-icon-wrap">📖</div>
+              <div class="goal-title-block">
+                <h4>Read 24 Books This Year</h4>
+                <p>Personal Development • Due Dec 31, 2025</p>
+              </div>
+              <span class="goal-status ahead">Ahead</span>
+            </div>
+            <div class="goal-progress">
+              <div class="goal-progress-bar purple"><div style="width:37%"></div></div>
+              <span>9 / 24</span>
+            </div>
+          </div>
+          <div class="goal-card">
+            <div class="goal-header">
+              <div class="goal-icon-wrap">💪</div>
+              <div class="goal-title-block">
+                <h4>Run a Half Marathon</h4>
+                <p>Health &amp; Fitness • Due Sep 15, 2025</p>
+              </div>
+              <span class="goal-status at-risk">Needs Work</span>
+            </div>
+            <div class="goal-progress">
+              <div class="goal-progress-bar orange"><div style="width:20%"></div></div>
+              <span>20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ANALYTICS ── -->
+    <section id="page-analytics" class="page hidden">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Analytics</h2>
+          <p class="page-sub">Understand your productivity patterns</p>
+        </div>
+        <div class="header-actions">
+          <select class="ghost-select">
+            <option>This Week</option>
+            <option>This Month</option>
+            <option>Last 90 Days</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Big focus chart -->
+        <div class="card analytics-main-card">
+          <div class="card-header">
+            <h3>Daily Focus Time</h3>
+            <div class="legend-row">
+              <span class="legend-dot teal"></span>Focus
+              <span class="legend-dot blue"></span>Break
+            </div>
+          </div>
+          <div class="chart-area" id="focus-chart">
+            <canvas id="focusChartCanvas" width="700" height="200"></canvas>
+          </div>
+        </div>
+
+        <!-- Stat cards row -->
+        <div class="analytics-stats-row">
+          <div class="card stat-card">
+            <p class="stat-icon">⏱</p>
+            <p class="stat-val">24h 30m</p>
+            <p class="stat-lbl">Total Focus</p>
+            <p class="stat-change up">+18% vs last week</p>
+          </div>
+          <div class="card stat-card">
+            <p class="stat-icon">✅</p>
+            <p class="stat-val">47</p>
+            <p class="stat-lbl">Tasks Done</p>
+            <p class="stat-change up">+5 vs last week</p>
+          </div>
+          <div class="card stat-card">
+            <p class="stat-icon">🔥</p>
+            <p class="stat-val">12</p>
+            <p class="stat-lbl">Day Streak</p>
+            <p class="stat-change up">Personal best!</p>
+          </div>
+          <div class="card stat-card">
+            <p class="stat-icon">🌿</p>
+            <p class="stat-val">38</p>
+            <p class="stat-lbl">Plants Grown</p>
+            <p class="stat-change neutral">Garden thriving</p>
+          </div>
+        </div>
+
+        <!-- Category breakdown -->
+        <div class="card analytics-donut-card">
+          <h3>Time by Category</h3>
+          <div class="donut-wrap">
+            <canvas id="donutChart" width="180" height="180"></canvas>
+            <div class="donut-center-label">
+              <span>24h</span>
+              <small>total</small>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="dl-item"><span class="dl-dot" style="background:#4dd9c0"></span>Work <b>42%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#818cf8"></span>Learning <b>28%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#34d399"></span>Wellness <b>18%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#f472b6"></span>Personal <b>12%</b></div>
+          </div>
+        </div>
+
+        <!-- Habit heatmap -->
+        <div class="card analytics-heatmap-card">
+          <h3>Habit Consistency</h3>
+          <div class="heatmap" id="heatmap-grid"></div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <div class="hm-swatch" style="opacity:0.15"></div>
+            <div class="hm-swatch" style="opacity:0.35"></div>
+            <div class="hm-swatch" style="opacity:0.6"></div>
+            <div class="hm-swatch" style="opacity:0.85"></div>
+            <div class="hm-swatch" style="opacity:1"></div>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PREFERENCES ── -->
+    <section id="page-preferences" class="page hidden">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Preferences</h2>
+          <p class="page-sub">Make Aura feel truly yours</p>
+        </div>
+      </div>
+
+      <div class="prefs-grid">
+        <!-- Theme selection -->
+        <div class="card pref-card">
+          <h3 class="pref-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            Themes
+          </h3>
+          <div class="theme-grid">
+            <div class="theme-swatch active" style="background: linear-gradient(135deg,#0b1d3a,#0d3b36)">
+              <div class="theme-glow" style="background:linear-gradient(135deg,#4dd9c0,#2563a8)"></div>
+              <span>Aurora</span>
+            </div>
+            <div class="theme-swatch" style="background: linear-gradient(135deg,#1a0533,#2d1060)">
+              <div class="theme-glow" style="background:linear-gradient(135deg,#c084fc,#7c3aed)"></div>
+              <span>Nebula</span>
+            </div>
+            <div class="theme-swatch" style="background: linear-gradient(135deg,#1a0a00,#3d1a00)">
+              <div class="theme-glow" style="background:linear-gradient(135deg,#fb923c,#dc2626)"></div>
+              <span>Ember</span>
+            </div>
+            <div class="theme-swatch" style="background: linear-gradient(135deg,#f0f4ff,#dfe8ff)">
+              <div class="theme-glow" style="background:linear-gradient(135deg,#3b82f6,#6366f1)"></div>
+              <span>Arctic</span>
+            </div>
+            <div class="theme-swatch" style="background: linear-gradient(135deg,#001a0e,#002d1a)">
+              <div class="theme-glow" style="background:linear-gradient(135deg,#4ade80,#16a34a)"></div>
+              <span>Forest</span>
+            </div>
+            <div class="theme-swatch" style="background: linear-gradient(135deg,#0a0a0a,#1a1a1a)">
+              <div class="theme-glow" style="background:linear-gradient(135deg,#e2e8f0,#94a3b8)"></div>
+              <span>Void</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ambient sounds -->
+        <div class="card pref-card">
+          <h3 class="pref-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Ambient Sounds
+          </h3>
+          <div class="sound-list">
+            <div class="sound-item" onclick="toggleSound(this)">
+              <span class="sound-emoji">🌊</span>
+              <span>Ocean Waves</span>
+              <div class="sound-vol"><input type="range" min="0" max="100" value="60" class="vol-slider"/></div>
+            </div>
+            <div class="sound-item" onclick="toggleSound(this)">
+              <span class="sound-emoji">🌧</span>
+              <span>Rain on Leaves</span>
+              <div class="sound-vol"><input type="range" min="0" max="100" value="40" class="vol-slider"/></div>
+            </div>
+            <div class="sound-item" onclick="toggleSound(this)">
+              <span class="sound-emoji">🔥</span>
+              <span>Fireplace</span>
+              <div class="sound-vol"><input type="range" min="0" max="100" value="50" class="vol-slider"/></div>
+            </div>
+            <div class="sound-item" onclick="toggleSound(this)">
+              <span class="sound-emoji">☕</span>
+              <span>Coffee Shop</span>
+              <div class="sound-vol"><input type="range" min="0" max="100" value="35" class="vol-slider"/></div>
+            </div>
+            <div class="sound-item" onclick="toggleSound(this)">
+              <span class="sound-emoji">🌲</span>
+              <span>Forest Ambience</span>
+              <div class="sound-vol"><input type="range" min="0" max="100" value="45" class="vol-slider"/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plant Customizer -->
+        <div class="card pref-card plant-pref-card">
+          <h3 class="pref-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"><path d="M12 22V12M12 12C12 12 7 10 5 6c2 0 5 1 7 6zM12 12c0 0 5-2 7-6-2 0-5 1-7 6z"/></svg>
+            Plant Companion
+          </h3>
+          <div class="plant-previews">
+            <div class="plant-preview active" data-plant="fern">
+              <div class="pp-visual fern">🌿</div>
+              <span>Fern</span>
+            </div>
+            <div class="plant-preview" data-plant="bamboo">
+              <div class="pp-visual bamboo">🎋</div>
+              <span>Bamboo</span>
+            </div>
+            <div class="plant-preview" data-plant="bonsai">
+              <div class="pp-visual bonsai">🌳</div>
+              <span>Bonsai</span>
+            </div>
+            <div class="plant-preview" data-plant="succulent">
+              <div class="pp-visual succulent">🌵</div>
+              <span>Succulent</span>
+            </div>
+            <div class="plant-preview" data-plant="flower">
+              <div class="pp-visual flower">🌸</div>
+              <span>Cherry</span>
+            </div>
+            <div class="plant-preview locked" data-plant="crystal">
+              <div class="pp-visual crystal">💎</div>
+              <span>Crystal</span>
+              <div class="lock-overlay">🔒</div>
+            </div>
+          </div>
+          <div class="pot-color-row">
+            <p>Pot Color:</p>
+            <div class="pot-swatches">
+              <div class="pot-swatch active" style="background:#4dd9c0"></div>
+              <div class="pot-swatch" style="background:#818cf8"></div>
+              <div class="pot-swatch" style="background:#f472b6"></div>
+              <div class="pot-swatch" style="background:#fb923c"></div>
+              <div class="pot-swatch" style="background:#94a3b8"></div>
+              <div class="pot-swatch" style="background:#f59e0b"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Focus session settings -->
+        <div class="card pref-card">
+          <h3 class="pref-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Focus Sessions
+          </h3>
+          <div class="pref-rows">
+            <div class="pref-row">
+              <label>Pomodoro Length</label>
+              <div class="num-stepper">
+                <button onclick="stepNum(this,-1)">−</button>
+                <span>25</span>
+                <button onclick="stepNum(this,1)">+</button>
+                <small>min</small>
+              </div>
+            </div>
+            <div class="pref-row">
+              <label>Short Break</label>
+              <div class="num-stepper">
+                <button onclick="stepNum(this,-1)">−</button>
+                <span>5</span>
+                <button onclick="stepNum(this,1)">+</button>
+                <small>min</small>
+              </div>
+            </div>
+            <div class="pref-row">
+              <label>Long Break</label>
+              <div class="num-stepper">
+                <button onclick="stepNum(this,-1)">−</button>
+                <span>15</span>
+                <button onclick="stepNum(this,1)">+</button>
+                <small>min</small>
+              </div>
+            </div>
+            <div class="pref-row">
+              <label>Sessions before long break</label>
+              <div class="num-stepper">
+                <button onclick="stepNum(this,-1)">−</button>
+                <span>4</span>
+                <button onclick="stepNum(this,1)">+</button>
+                <small>sessions</small>
+              </div>
+            </div>
+            <div class="pref-row">
+              <label>Auto-start breaks</label>
+              <div class="toggle" onclick="this.classList.toggle('on')">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+            <div class="pref-row">
+              <label>Focus notifications</label>
+              <div class="toggle on" onclick="this.classList.toggle('on')">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS ── -->
+    <section id="page-settings" class="page hidden">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Settings</h2>
+          <p class="page-sub">Manage your account and app preferences</p>
+        </div>
+      </div>
+
+      <div class="settings-layout">
+        <div class="settings-sidebar">
+          <button class="settings-nav-item active" data-stab="profile">Profile</button>
+          <button class="settings-nav-item" data-stab="notifications">Notifications</button>
+          <button class="settings-nav-item" data-stab="privacy">Privacy</button>
+          <button class="settings-nav-item" data-stab="subscription">Subscription</button>
+          <button class="settings-nav-item" data-stab="data">Data &amp; Sync</button>
+        </div>
+
+        <div class="settings-content">
+          <div class="settings-panel active" id="stab-profile">
+            <div class="profile-avatar-section">
+              <div class="big-avatar">A</div>
+              <div>
+                <p class="settings-name">Alex Morgan</p>
+                <p class="settings-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b6d7dad3ce98dbd9c4d1d7d8f6d3ced7dbc6dad398d5d9db">[email&#160;protected]</a></p>
+                <button class="btn-ghost small">Change Photo</button>
+              </div>
+            </div>
+            <div class="settings-form">
+              <div class="settings-field">
+                <label>First Name</label><input type="text" value="Alex"/>
+              </div>
+              <div class="settings-field">
+                <label>Last Name</label><input type="text" value="Morgan"/>
+              </div>
+              <div class="settings-field">
+                <label>Email</label><input type="email" value="alex.morgan@example.com"/>
+              </div>
+              <div class="settings-field">
+                <label>Timezone</label>
+                <select>
+                  <option>UTC+3 (Qatar Standard Time)</option>
+                  <option>UTC+0 (GMT)</option>
+                  <option>UTC-5 (EST)</option>
+                </select>
+              </div>
+              <button class="btn-primary small">Save Changes</button>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="stab-notifications">
+            <h4>Notification Preferences</h4>
+            <div class="notif-list">
+              <div class="notif-item"><div><p>Focus reminders</p><small>Get reminded to start focus sessions</small></div><div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div></div>
+              <div class="notif-item"><div><p>Break alerts</p><small>Notify when break time starts</small></div><div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div></div>
+              <div class="notif-item"><div><p>Daily summary</p><small>Evening recap of your productivity</small></div><div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div></div>
+              <div class="notif-item"><div><p>Habit reminders</p><small>Daily habit completion nudges</small></div><div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div></div>
+              <div class="notif-item"><div><p>Goal milestones</p><small>Celebrate when you hit a milestone</small></div><div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div></div>
+              <div class="notif-item"><div><p>Weekly reports</p><small>Every Monday morning insights</small></div><div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div></div>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="stab-privacy">
+            <h4>Privacy &amp; Security</h4>
+            <div class="privacy-list">
+              <div class="privacy-item">
+                <div><p>Two-factor authentication</p><small>Add extra layer of security</small></div>
+                <button class="btn-ghost small">Enable</button>
+              </div>
+              <div class="privacy-item">
+                <div><p>Analytics sharing</p><small>Help improve Aura with anonymous data</small></div>
+                <div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+              </div>
+              <div class="privacy-item">
+                <div><p>Profile visibility</p><small>Show profile in community leaderboards</small></div>
+                <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+              </div>
+              <div class="privacy-item danger">
+                <div><p>Delete Account</p><small>Permanently erase all data</small></div>
+                <button class="btn-danger small">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="stab-subscription">
+            <div class="plan-card current-plan">
+              <div class="plan-badge">Current Plan</div>
+              <h3>Free</h3>
+              <p>Basic productivity features</p>
+              <ul class="plan-features">
+                <li>✓ Pomodoro timer</li>
+                <li>✓ Up to 10 tasks/day</li>
+                <li>✓ Basic analytics</li>
+                <li>✗ Unlimited tasks</li>
+                <li>✗ Advanced analytics</li>
+                <li>✗ Custom themes</li>
+                <li>✗ Hardware integration</li>
+              </ul>
+            </div>
+            <div class="plan-card upgrade-plan">
+              <div class="plan-badge glow">Recommended</div>
+              <h3>Pro <span>$8/mo</span></h3>
+              <p>Unlock the full Aura experience</p>
+              <ul class="plan-features">
+                <li>✓ Everything in Free</li>
+                <li>✓ Unlimited tasks &amp; habits</li>
+                <li>✓ Advanced analytics</li>
+                <li>✓ All themes &amp; plants</li>
+                <li>✓ Hardware integration (when available)</li>
+                <li>✓ Priority support</li>
+              </ul>
+              <button class="btn-primary">Upgrade to Pro</button>
+            </div>
+          </div>
+
+          <div class="settings-panel hidden" id="stab-data">
+            <h4>Data &amp; Sync</h4>
+            <div class="data-list">
+              <div class="data-item"><div><p>Export all data</p><small>Download a JSON or CSV backup</small></div><button class="btn-ghost small">Export</button></div>
+              <div class="data-item"><div><p>Import data</p><small>Restore from backup or migrate from another app</small></div><button class="btn-ghost small">Import</button></div>
+              <div class="data-item"><div><p>Sync with Google Calendar</p><small>Push tasks and focus sessions to Calendar</small></div><button class="btn-ghost small">Connect</button></div>
+              <div class="data-item"><div><p>Notion integration</p><small>Sync tasks and goals with Notion databases</small></div><button class="btn-ghost small">Connect</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HARDWARE ── -->
+    <section id="page-hardware" class="page hidden">
+      <div class="hardware-hero">
+        <div class="hw-badge-cs">Coming Soon</div>
+        <h2 class="hw-title">Aura <span>Hardware</span></h2>
+        <p class="hw-sub">The physical companion that makes focus tangible</p>
+
+        <div class="hw-device-visual">
+          <div class="hw-device-shell">
+            <div class="hw-device-screen">
+              <div class="hw-screen-content">
+                <div class="hw-screen-ring"></div>
+                <div class="hw-screen-pulse"></div>
+                <p>25:00</p>
+                <small>Deep Focus</small>
+              </div>
+            </div>
+            <div class="hw-device-bottom">
+              <div class="hw-led"></div>
+              <div class="hw-led"></div>
+              <div class="hw-led"></div>
+            </div>
+          </div>
+          <div class="hw-glow-ring"></div>
+        </div>
+
+        <div class="hw-features-grid">
+          <div class="hw-feat">
+            <div class="hw-feat-icon">🧠</div>
+            <h4>Biometric Focus Tracking</h4>
+            <p>Measures real cognitive load and attention levels using non-invasive sensors. Know when you're truly in the zone.</p>
+          </div>
+          <div class="hw-feat">
+            <div class="hw-feat-icon">💡</div>
+            <h4>Ambient Light Feedback</h4>
+            <p>Calming aurora-inspired light patterns that pulse with your focus rhythm, providing non-disruptive status at a glance.</p>
+          </div>
+          <div class="hw-feat">
+            <div class="hw-feat-icon">📊</div>
+            <h4>Deeper Insights</h4>
+            <p>Hardware data enriches your analytics — see actual focus quality, stress markers, and energy patterns over time.</p>
+          </div>
+          <div class="hw-feat">
+            <div class="hw-feat-icon">🔗</div>
+            <h4>Seamless Sync</h4>
+            <p>Everything syncs instantly to the Aura app. One ecosystem, two modes: software-only or the full 2-in-1 experience.</p>
+          </div>
+        </div>
+
+        <div class="hw-disclaimer">
+          <div class="hw-disclaimer-icon">ℹ️</div>
+          <div>
+            <p><strong>Aura works fully without any hardware.</strong> The device is an optional enhancement — not a requirement. Whether you have the hardware or not, you get the complete Aura focus experience.</p>
+          </div>
+        </div>
+
+        <div class="hw-waitlist">
+          <p>Be first to know when Aura Hardware launches</p>
+          <div class="hw-waitlist-input">
+            <input type="email" placeholder="Enter your email address" />
+            <button class="btn-primary">Join Waitlist</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ADD NEW MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="add-modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add New</h3>
+      <button class="btn-icon" onclick="closeAddModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-mtab="task">Task</button>
+      <button class="modal-tab" data-mtab="habit">Habit</button>
+      <button class="modal-tab" data-mtab="goal">Goal</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-panel active" id="mtab-task">
+        <div class="field-group">
+          <label>Task Name</label>
+          <input type="text" placeholder="What do you need to accomplish?" />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Category</label>
+            <select>
+              <option>Work</option><option>Design</option>
+              <option>Learning</option><option>Wellness</option><option>Personal</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Priority</label>
+            <select><option>High</option><option>Medium</option><option>Low</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Due Date</label>
+            <input type="date" />
+          </div>
+          <div class="field-group">
+            <label>Estimated Time</label>
+            <input type="text" placeholder="e.g. 1h 30m" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Notes</label>
+          <textarea placeholder="Any additional context or subtasks..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitAddTask()">Add Task</button>
+      </div>
+
+      <div class="modal-panel hidden" id="mtab-habit">
+        <div class="field-group">
+          <label>Habit Name</label>
+          <input type="text" placeholder="e.g. Morning meditation, Evening walk..." />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Frequency</label>
+            <select><option>Daily</option><option>Weekdays</option><option>Weekends</option><option>Custom</option></select>
+          </div>
+          <div class="field-group">
+            <label>Reminder Time</label>
+            <input type="time" value="08:00" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Choose an Icon</label>
+          <div class="emoji-picker">
+            <span>🧘</span> <span>📚</span> <span>💧</span> <span>🏃</span>
+            <span>🎯</span> <span>✍️</span> <span>🎵</span> <span>🍎</span>
+            <span>💪</span> <span>😴</span> <span>☀️</span> <span>🌙</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="submitAddHabit()">Add Habit</button>
+      </div>
+
+      <div class="modal-panel hidden" id="mtab-goal">
+        <div class="field-group">
+          <label>Goal Title</label>
+          <input type="text" placeholder="What do you want to achieve?" />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Category</label>
+            <select><option>Career</option><option>Health</option><option>Learning</option><option>Financial</option><option>Personal</option></select>
+          </div>
+          <div class="field-group">
+            <label>Target Date</label>
+            <input type="date" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Why this goal matters</label>
+          <textarea placeholder="Your motivation and vision..."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Milestones (one per line)</label>
+          <textarea placeholder="Define 3-5 milestones to track progress..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitAddGoal()">Create Goal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Session Complete Toast -->
+<div class="toast hidden" id="toast">
+  <span class="toast-emoji">🌿</span>
+  <div><p class="toast-title">Session Complete!</p><p class="toast-sub">Your plant has grown. Great work!</p></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
